@@ -1,0 +1,92 @@
+# Configuration file for Time Series Forecasting and Portfolio Optimization
+
+# Data paths and sources
+data_paths:
+  tsla: "data/TSLA_data.csv"
+  bnd: "data/BND_data.csv"
+  spy: "data/SPY_data.csv"
+  tsla_forecast: "data/output/arima_forecast.csv"
+  portfolio_summary: "data/output/portfolio_summary.txt"
+
+# Data columns
+columns:
+  date_col: "Date"
+  price_col: "Close"
+  volume_col: "Volume"
+
+# Analysis periods
+analysis_periods:
+  historical:
+    start_date: "2015-07-01"
+    end_date: "2025-07-31"
+  training:
+    start_date: "2015-07-01"
+    end_date: "2023-12-31"
+  testing:
+    start_date: "2024-01-01"
+    end_date: "2025-07-31"
+  backtesting:
+    start_date: "2024-08-01"
+    end_date: "2025-07-31"
+
+# Output directories
+output:
+  data_dir: "data/output"
+  plots_dir: "plots"
+  models_dir: "models"
+  logs_dir: "logs"
+
+# Portfolio optimization settings
+optimization:
+  n_portfolios: 50000
+  risk_free_rate: 0.02  # Annual rate
+  trading_days: 252
+  confidence_level: 0.05  # For VaR calculation
+  rebalance_frequency: "monthly"  # For backtesting
+
+# Time series forecasting settings
+forecasting:
+  arima:
+    max_p: 5
+    max_d: 2
+    max_q: 5
+    seasonal: true
+    seasonal_period: 12
+  lstm:
+    lookback_period: 60
+    lstm_units: 50
+    dropout_rate: 0.2
+    epochs: 100
+    batch_size: 32
+    validation_split: 0.2
+
+# Backtesting settings
+backtesting:
+  benchmark_weights:
+    spy: 0.60
+    bnd: 0.40
+  reoptimization_frequency: "monthly"
+  transaction_costs: 0.001  # 0.1% per trade
+  slippage: 0.0005  # 0.05% slippage
+
+# Visualization settings
+visualization:
+  style: "seaborn-v0_8"
+  color_palette: "husl"
+  figure_size: [20, 12]
+  dpi: 300
+  save_format: "png"
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_handler: true
+  console_handler: true
+
+# Risk management settings
+risk_management:
+  max_position_size: 0.40  # Maximum 40% in single asset
+  stop_loss: 0.15  # 15% stop loss
+  take_profit: 0.30  # 30% take profit
+  max_drawdown_limit: 0.25  # Maximum 25% drawdown
